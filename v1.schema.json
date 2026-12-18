@@ -1,0 +1,794 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "b1",
+    "reg1",
+    "version"
+  ],
+  "properties": {
+    "b1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "properties": {
+        "A1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "properties": {
+            "1": {
+              "const": "correct",
+              "type": "string"
+            },
+            "2": {
+              "const": "correct",
+              "type": "string"
+            },
+            "3": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "4": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "5": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "6": {
+              "const": "unknown",
+              "type": "string"
+            }
+          }
+        },
+        "A2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "properties": {
+            "1": {
+              "const": "correct",
+              "type": "string"
+            },
+            "2": {
+              "const": "correct",
+              "type": "string"
+            },
+            "3": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "4": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "5": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "6": {
+              "const": "borrow",
+              "type": "string"
+            }
+          }
+        },
+        "A3": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "properties": {
+            "1": {
+              "const": "correct",
+              "type": "string"
+            },
+            "2": {
+              "const": "correct",
+              "type": "string"
+            },
+            "3": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "4": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "5": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "6": {
+              "const": "borrow",
+              "type": "string"
+            }
+          }
+        },
+        "A4": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "properties": {
+            "1": {
+              "const": "correct",
+              "type": "string"
+            },
+            "2": {
+              "const": "correct",
+              "type": "string"
+            },
+            "3": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "4": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "5": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "6": {
+              "const": "borrow",
+              "type": "string"
+            }
+          }
+        },
+        "B1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "properties": {
+            "1": {
+              "const": "correct",
+              "type": "string"
+            },
+            "2": {
+              "const": "correct",
+              "type": "string"
+            },
+            "3": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "4": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "5": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "6": {
+              "const": "borrow",
+              "type": "string"
+            }
+          }
+        },
+        "B2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "properties": {
+            "1": {
+              "const": "correct",
+              "type": "string"
+            },
+            "2": {
+              "const": "correct",
+              "type": "string"
+            },
+            "3": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "4": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "5": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "6": {
+              "const": "borrow",
+              "type": "string"
+            }
+          }
+        },
+        "B3": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "properties": {
+            "1": {
+              "const": "correct",
+              "type": "string"
+            },
+            "2": {
+              "const": "correct",
+              "type": "string"
+            },
+            "3": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "4": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "5": {
+              "const": "unknown",
+              "type": "string"
+            },
+            "6": {
+              "const": "borrow",
+              "type": "string"
+            }
+          }
+        },
+        "B4": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "properties": {
+            "1": {
+              "const": "correct",
+              "type": "string"
+            },
+            "2": {
+              "const": "correct",
+              "type": "string"
+            },
+            "3": {
+              "const": "vague",
+              "type": "string"
+            },
+            "4": {
+              "const": "borrow",
+              "type": "string"
+            },
+            "5": {
+              "const": "vague",
+              "type": "string"
+            },
+            "6": {
+              "const": "borrow",
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "reg1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inkling",
+        "qwen"
+      ],
+      "properties": {
+        "inkling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all",
+            "long",
+            "ops",
+            "sched"
+          ],
+          "properties": {
+            "all": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broken",
+                "brokenEitherParse",
+                "brokenProxyParse",
+                "direct",
+                "directParse",
+                "fixed",
+                "n",
+                "proxy",
+                "proxyParse"
+              ],
+              "properties": {
+                "broken": {
+                  "const": 36,
+                  "type": "integer"
+                },
+                "brokenEitherParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "brokenProxyParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "direct": {
+                  "const": 104,
+                  "type": "integer"
+                },
+                "directParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "fixed": {
+                  "const": 102,
+                  "type": "integer"
+                },
+                "n": {
+                  "const": 1578,
+                  "type": "integer"
+                },
+                "proxy": {
+                  "const": 38,
+                  "type": "integer"
+                },
+                "proxyParse": {
+                  "const": 0,
+                  "type": "integer"
+                }
+              }
+            },
+            "long": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broken",
+                "brokenEitherParse",
+                "brokenProxyParse",
+                "direct",
+                "directParse",
+                "fixed",
+                "n",
+                "proxy",
+                "proxyParse"
+              ],
+              "properties": {
+                "broken": {
+                  "const": 10,
+                  "type": "integer"
+                },
+                "brokenEitherParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "brokenProxyParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "direct": {
+                  "const": 40,
+                  "type": "integer"
+                },
+                "directParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "fixed": {
+                  "const": 39,
+                  "type": "integer"
+                },
+                "n": {
+                  "const": 480,
+                  "type": "integer"
+                },
+                "proxy": {
+                  "const": 11,
+                  "type": "integer"
+                },
+                "proxyParse": {
+                  "const": 0,
+                  "type": "integer"
+                }
+              }
+            },
+            "ops": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broken",
+                "brokenEitherParse",
+                "brokenProxyParse",
+                "direct",
+                "directParse",
+                "fixed",
+                "n",
+                "proxy",
+                "proxyParse"
+              ],
+              "properties": {
+                "broken": {
+                  "const": 17,
+                  "type": "integer"
+                },
+                "brokenEitherParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "brokenProxyParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "direct": {
+                  "const": 31,
+                  "type": "integer"
+                },
+                "directParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "fixed": {
+                  "const": 31,
+                  "type": "integer"
+                },
+                "n": {
+                  "const": 612,
+                  "type": "integer"
+                },
+                "proxy": {
+                  "const": 17,
+                  "type": "integer"
+                },
+                "proxyParse": {
+                  "const": 0,
+                  "type": "integer"
+                }
+              }
+            },
+            "sched": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broken",
+                "brokenEitherParse",
+                "brokenProxyParse",
+                "direct",
+                "directParse",
+                "fixed",
+                "n",
+                "proxy",
+                "proxyParse"
+              ],
+              "properties": {
+                "broken": {
+                  "const": 9,
+                  "type": "integer"
+                },
+                "brokenEitherParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "brokenProxyParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "direct": {
+                  "const": 33,
+                  "type": "integer"
+                },
+                "directParse": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "fixed": {
+                  "const": 32,
+                  "type": "integer"
+                },
+                "n": {
+                  "const": 486,
+                  "type": "integer"
+                },
+                "proxy": {
+                  "const": 10,
+                  "type": "integer"
+                },
+                "proxyParse": {
+                  "const": 0,
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "qwen": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all",
+            "long",
+            "ops",
+            "sched"
+          ],
+          "properties": {
+            "all": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broken",
+                "brokenEitherParse",
+                "brokenProxyParse",
+                "direct",
+                "directParse",
+                "fixed",
+                "n",
+                "proxy",
+                "proxyParse"
+              ],
+              "properties": {
+                "broken": {
+                  "const": 25,
+                  "type": "integer"
+                },
+                "brokenEitherParse": {
+                  "const": 12,
+                  "type": "integer"
+                },
+                "brokenProxyParse": {
+                  "const": 12,
+                  "type": "integer"
+                },
+                "direct": {
+                  "const": 167,
+                  "type": "integer"
+                },
+                "directParse": {
+                  "const": 10,
+                  "type": "integer"
+                },
+                "fixed": {
+                  "const": 161,
+                  "type": "integer"
+                },
+                "n": {
+                  "const": 1578,
+                  "type": "integer"
+                },
+                "proxy": {
+                  "const": 31,
+                  "type": "integer"
+                },
+                "proxyParse": {
+                  "const": 15,
+                  "type": "integer"
+                }
+              }
+            },
+            "long": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broken",
+                "brokenEitherParse",
+                "brokenProxyParse",
+                "direct",
+                "directParse",
+                "fixed",
+                "n",
+                "proxy",
+                "proxyParse"
+              ],
+              "properties": {
+                "broken": {
+                  "const": 3,
+                  "type": "integer"
+                },
+                "brokenEitherParse": {
+                  "const": 1,
+                  "type": "integer"
+                },
+                "brokenProxyParse": {
+                  "const": 1,
+                  "type": "integer"
+                },
+                "direct": {
+                  "const": 71,
+                  "type": "integer"
+                },
+                "directParse": {
+                  "const": 1,
+                  "type": "integer"
+                },
+                "fixed": {
+                  "const": 68,
+                  "type": "integer"
+                },
+                "n": {
+                  "const": 480,
+                  "type": "integer"
+                },
+                "proxy": {
+                  "const": 6,
+                  "type": "integer"
+                },
+                "proxyParse": {
+                  "const": 3,
+                  "type": "integer"
+                }
+              }
+            },
+            "ops": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broken",
+                "brokenEitherParse",
+                "brokenProxyParse",
+                "direct",
+                "directParse",
+                "fixed",
+                "n",
+                "proxy",
+                "proxyParse"
+              ],
+              "properties": {
+                "broken": {
+                  "const": 10,
+                  "type": "integer"
+                },
+                "brokenEitherParse": {
+                  "const": 1,
+                  "type": "integer"
+                },
+                "brokenProxyParse": {
+                  "const": 1,
+                  "type": "integer"
+                },
+                "direct": {
+                  "const": 55,
+                  "type": "integer"
+                },
+                "directParse": {
+                  "const": 2,
+                  "type": "integer"
+                },
+                "fixed": {
+                  "const": 53,
+                  "type": "integer"
+                },
+                "n": {
+                  "const": 612,
+                  "type": "integer"
+                },
+                "proxy": {
+                  "const": 12,
+                  "type": "integer"
+                },
+                "proxyParse": {
+                  "const": 1,
+                  "type": "integer"
+                }
+              }
+            },
+            "sched": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broken",
+                "brokenEitherParse",
+                "brokenProxyParse",
+                "direct",
+                "directParse",
+                "fixed",
+                "n",
+                "proxy",
+                "proxyParse"
+              ],
+              "properties": {
+                "broken": {
+                  "const": 12,
+                  "type": "integer"
+                },
+                "brokenEitherParse": {
+                  "const": 10,
+                  "type": "integer"
+                },
+                "brokenProxyParse": {
+                  "const": 10,
+                  "type": "integer"
+                },
+                "direct": {
+                  "const": 41,
+                  "type": "integer"
+                },
+                "directParse": {
+                  "const": 7,
+                  "type": "integer"
+                },
+                "fixed": {
+                  "const": 40,
+                  "type": "integer"
+                },
+                "n": {
+                  "const": 486,
+                  "type": "integer"
+                },
+                "proxy": {
+                  "const": 13,
+                  "type": "integer"
+                },
+                "proxyParse": {
+                  "const": 11,
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "version": {
+      "const": 1,
+      "type": "integer"
+    }
+  }
+}

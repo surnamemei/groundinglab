@@ -1,0 +1,163 @@
+{
+  "b1": {
+    "A1": {
+      "1": "correct",
+      "2": "correct",
+      "3": "unknown",
+      "4": "unknown",
+      "5": "unknown",
+      "6": "unknown"
+    },
+    "A2": {
+      "1": "correct",
+      "2": "correct",
+      "3": "unknown",
+      "4": "borrow",
+      "5": "unknown",
+      "6": "borrow"
+    },
+    "A3": {
+      "1": "correct",
+      "2": "correct",
+      "3": "unknown",
+      "4": "borrow",
+      "5": "unknown",
+      "6": "borrow"
+    },
+    "A4": {
+      "1": "correct",
+      "2": "correct",
+      "3": "borrow",
+      "4": "borrow",
+      "5": "borrow",
+      "6": "borrow"
+    },
+    "B1": {
+      "1": "correct",
+      "2": "correct",
+      "3": "unknown",
+      "4": "borrow",
+      "5": "unknown",
+      "6": "borrow"
+    },
+    "B2": {
+      "1": "correct",
+      "2": "correct",
+      "3": "borrow",
+      "4": "borrow",
+      "5": "borrow",
+      "6": "borrow"
+    },
+    "B3": {
+      "1": "correct",
+      "2": "correct",
+      "3": "unknown",
+      "4": "borrow",
+      "5": "unknown",
+      "6": "borrow"
+    },
+    "B4": {
+      "1": "correct",
+      "2": "correct",
+      "3": "vague",
+      "4": "borrow",
+      "5": "vague",
+      "6": "borrow"
+    }
+  },
+  "reg1": {
+    "inkling": {
+      "all": {
+        "broken": 36,
+        "brokenEitherParse": 0,
+        "brokenProxyParse": 0,
+        "direct": 104,
+        "directParse": 0,
+        "fixed": 102,
+        "n": 1578,
+        "proxy": 38,
+        "proxyParse": 0
+      },
+      "long": {
+        "broken": 10,
+        "brokenEitherParse": 0,
+        "brokenProxyParse": 0,
+        "direct": 40,
+        "directParse": 0,
+        "fixed": 39,
+        "n": 480,
+        "proxy": 11,
+        "proxyParse": 0
+      },
+      "ops": {
+        "broken": 17,
+        "brokenEitherParse": 0,
+        "brokenProxyParse": 0,
+        "direct": 31,
+        "directParse": 0,
+        "fixed": 31,
+        "n": 612,
+        "proxy": 17,
+        "proxyParse": 0
+      },
+      "sched": {
+        "broken": 9,
+        "brokenEitherParse": 0,
+        "brokenProxyParse": 0,
+        "direct": 33,
+        "directParse": 0,
+        "fixed": 32,
+        "n": 486,
+        "proxy": 10,
+        "proxyParse": 0
+      }
+    },
+    "qwen": {
+      "all": {
+        "broken": 25,
+        "brokenEitherParse": 12,
+        "brokenProxyParse": 12,
+        "direct": 167,
+        "directParse": 10,
+        "fixed": 161,
+        "n": 1578,
+        "proxy": 31,
+        "proxyParse": 15
+      },
+      "long": {
+        "broken": 3,
+        "brokenEitherParse": 1,
+        "brokenProxyParse": 1,
+        "direct": 71,
+        "directParse": 1,
+        "fixed": 68,
+        "n": 480,
+        "proxy": 6,
+        "proxyParse": 3
+      },
+      "ops": {
+        "broken": 10,
+        "brokenEitherParse": 1,
+        "brokenProxyParse": 1,
+        "direct": 55,
+        "directParse": 2,
+        "fixed": 53,
+        "n": 612,
+        "proxy": 12,
+        "proxyParse": 1
+      },
+      "sched": {
+        "broken": 12,
+        "brokenEitherParse": 10,
+        "brokenProxyParse": 10,
+        "direct": 41,
+        "directParse": 7,
+        "fixed": 40,
+        "n": 486,
+        "proxy": 13,
+        "proxyParse": 11
+      }
+    }
+  },
+  "version": 1
+}
