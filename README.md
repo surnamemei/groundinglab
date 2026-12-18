@@ -2,7 +2,7 @@
 
 [Try in English](https://surnamemei.github.io/groundinglab/?lang=en) · [中文实验室](https://surnamemei.github.io/groundinglab/) · [Offline HTML](https://surnamemei.github.io/groundinglab/GroundingLab.html) · [CI](https://github.com/surnamemei/groundinglab/actions)
 
-**When should you trust an AI answer?** Two interactive experiments in the *Reliability at the Limits* series, alongside [Signal Detective](https://surnamemei.github.io/signal-detective/).
+**When should you trust an AI answer?** Two interactive experiments in the *Reliability at the Limits* series, alongside [Signal Detective](https://surnamemei.github.io/signal-detective/) and [WebDAQ](https://surnamemei.github.io/webdaq/).
 
 [Reliability at the Limits](https://surnamemei.github.io/groundinglab/series/) · [系列导航](https://surnamemei.github.io/groundinglab/series/?lang=zh) · [Signal Detective](https://surnamemei.github.io/signal-detective/?lang=en)
 

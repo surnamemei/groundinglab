@@ -52,12 +52,16 @@ for(const width of [1280,320,390]){
  await press('lang');await press('reg')
  }
 }
-for(const width of [320,390,1280]){
+for(const width of [320,390,1024,1280]){
  await p.setViewportSize({width,height:900})
  for(const lang of ['en','zh']){
   await p.goto(new URL('./dist/series/index.html?lang='+lang,import.meta.url).href)
   await check()
-  assert.equal(await p.locator('article').count(),2)
+  assert.equal(await p.locator('article').count(),3)
+  assert.equal(await p.locator('.actions a').count(),6)
+  for(const hash of ['#serial','#bin']){
+   assert.equal(await p.locator('a[href="/webdaq/?lang='+lang+hash+'"]').count(),1)
+  }
   for(const video of await p.locator('video').all()){
    await video.evaluate(async v=>{await v.play();v.pause()})
    assert.equal(await video.evaluate(v=>v.duration),10)
