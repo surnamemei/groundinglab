@@ -4,6 +4,8 @@
 
 **When should you trust an AI answer?** Two interactive experiments in the *Reliability at the Limits* series, alongside [Signal Detective](https://surnamemei.github.io/signal-detective/).
 
+[Reliability at the Limits](https://surnamemei.github.io/groundinglab/series/) · [系列导航](https://surnamemei.github.io/groundinglab/series/?lang=zh) · [Signal Detective](https://surnamemei.github.io/signal-detective/?lang=en)
+
 ## Share an experiment
 
 Use the dark summary button to jump to the regression breakdown or the paired examples. Each segment represents one regression. Stripes flag unparsed proxy verdicts. Segment order is illustrative.
@@ -46,3 +48,7 @@ node smoke.mjs
 ~~~
 
 The build emits the site and a standalone dist/GroundingLab.html. CI checks the frozen schema, paired counts, keyboard controls, both languages and mobile layouts before deploying main to GitHub Pages.
+
+## Reuse
+
+[MIT](LICENSE) covers code. [CC BY 4.0](LICENSE-DATA) covers the public snapshot, documentation, original figures and recordings. Credit Jinghang Mei and indicate changes.

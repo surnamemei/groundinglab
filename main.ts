@@ -104,12 +104,12 @@ function overview(){
 function draw(focus=''){
  document.documentElement.lang=en?'en':'zh-CN'
  app.innerHTML=`<nav><div><b><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><path fill="#16334a" d="M0 0h32v32H0z"/><path stroke="#fff" stroke-width="2" fill="none" d="M5 16h5l3-8 5 16 3-8h6"/><circle cx="26" cy="16" r="3" fill="#ff935c"/></svg>GroundingLab</b><div class="tabs">${btn('reg','01　'+t('自信的谎言','The Confident Lie'),chapter===1)}${btn('b1','02　'+t('顺序陷阱','The Order Trap'),chapter===2)}</div>${btn('lang',en?'中文':'EN')}</div></nav>
- <main><div class="hero"><div><div class="eyebrow">CHAPTER 0${chapter}　 /　 RELIABILITY AT THE LIMITS</div>
+ <main><div class="hero"><div><div class="eyebrow">CHAPTER 0${chapter}　 /　 <a href="https://surnamemei.github.io/groundinglab/series/?lang=${en?"en":"zh"}">RELIABILITY AT THE LIMITS</a></div>
  <h1>${chapter===1?'The Confident <em>Lie</em>':'The Order <em>Trap</em>'}</h1>
  <div class="intro">${chapter===1?t('工具超时了，AI 却说「已完成」。你会相信它吗？','The tool timed out. The AI says “Done.” Would you trust it?'):t('只交换两条记录的位置，模型还会给出相同的答案吗？','Swap two records. Does the model still give the same answer?')}</div>
  </div>${overview()}</div>
  ${chapter===1?reg():order()}
- <footer>GroundingLab · V1.1 ${btn('other',chapter===1?'02　The Order Trap →':'← 01　The Confident Lie')}</footer></main>`
+ <footer><a href="https://github.com/surnamemei/groundinglab">GroundingLab · V1.1 ↗</a> ${btn('other',chapter===1?'02　The Order Trap →':'← 01　The Confident Lie')}</footer></main>`
  if(focus){
  const url=new URL(location.href)
  url.searchParams.set('lang',en?'en':'zh')

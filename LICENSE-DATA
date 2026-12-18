@@ -1,0 +1,21 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Jinghang Mei
+
+The public GroundingLab snapshot (v1.json), documentation, original figures
+and the original demo recordings and posters in public/series are licensed
+under the Creative Commons Attribution 4.0 International License.
+
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: Jinghang Mei, GroundingLab
+https://github.com/surnamemei/groundinglab
+
+The Signal Detective recording and poster show selected scenes from
+Signal Detective v1.3 by Jinghang Mei, shortened and retimed for this series.
+Source: https://github.com/surnamemei/signal-detective/tree/e7cd7a6
+Underlying figure and data credits: https://github.com/surnamemei/signal-detective/blob/e7cd7a6/LICENSE-DATA
+
+This notice covers the listed public materials only. No unpublished
+transcripts, upstream models or third-party datasets are included.
+Code is covered separately by LICENSE.

@@ -120,3 +120,5 @@ section,.detail{scroll-margin:12px}
 .filters button,.actions button,.seg button{min-height:44px}
 .detail .split{gap:12px}
 }
+.eyebrow a,footer a{color:inherit;text-underline-offset:3px}
+footer{flex-wrap:wrap}
