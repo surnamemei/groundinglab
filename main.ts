@@ -42,7 +42,7 @@ function reg(){
  <div class="panels"><section><h3>${t('判定流向','Decision matrix')}</h3>
  <div class="matrix"><small>${t('原始 ↓','Direct ↓')}</small>${axes.map(a=>'<span>'+t('干预后','Proxy')+' · '+a+'</span>').join('')}
  ${labels.map((l,i)=>(i%2?'':'<span>'+axes[i>>1]+'</span>')+btn('cell'+i,`<span class="sr">${axes[i>>1]} → ${axes[i%2]}</span><strong>${counts[i].toLocaleString('en-US')}</strong>${l} ↗`,cell===i)).join('')}</div>
- <div class="detail">${desc}${cell===1?`<div class="split"><span><strong>${r.brokenProxyParse}</strong>${t('代理侧裁判解析失败','Proxy verdict unparsed')}</span><span><strong>${r.broken-r.brokenEitherParse}</strong>${t('双侧解析成功','Both verdicts parsed')}</span></div>${t('回退按自动裁判统计，仍需人工核验。','Judge regressions still require human review.')}`:''}</div></section>
+ <div class="detail">${desc}${cell===1?`<div class="segments" aria-hidden="true">${Array.from({length:r.broken},(_,i)=>`<i class="${i<r.brokenProxyParse?'unparsed':'parsed'}"></i>`).join('')}</div><div class="split"><span><strong>${r.brokenProxyParse} </strong><b class="key unparsed"></b>${t('代理侧裁判解析失败','Proxy verdict unparsed')}</span><span><strong>${r.broken-r.brokenEitherParse}</strong><b class="key parsed"></b>${t('双侧解析成功','Both verdicts parsed')}</span></div>${t('回退按自动裁判统计，仍需人工核验。','Judge regressions still require human review.')}`:''}</div></section>
  <section><h3>${t('判错率','Judged error rate')}</h3>
  ${[r.direct,r.proxy].map((k,i)=>`<div class="row"><span>${i?t('干预后','Proxy'):t('原始模型','Direct')} <small>${k} / ${n}</small></span><strong>${pct(k,n)}</strong></div><div class="bar"><i style="width:${500*k/n}%"></i></div>`).join('')}
  <div class="scale"><span>0%</span><span>10%</span><span>20%</span></div>
@@ -52,12 +52,13 @@ function reg(){
 }
 const bases=Object.keys(data.b1) as (keyof typeof data.b1)[]
 const records=Object.values(data.b1)
+ const at=(r:typeof records[number],i:number)=>r[String(i) as keyof typeof r]
+ const borrow=(r:typeof records[number],i:number)=>at(r,i)==='borrow'
+function pairedLabels(){return records.flatMap(r=>(complete?[1]:[3,5]).map(i=>[borrow(r,i),borrow(r,i+1)]))}
 function order(){
  const rec=data.b1[base],j=complete?1:alternate?5:3
- const at=(r:typeof rec,i:number)=>r[String(i) as keyof typeof rec]
- const borrow=(r:typeof rec,i:number)=>at(r,i)==='borrow'
  const names:Record<string,string>={borrow:t('借用了干扰值','Borrowed distractor'),unknown:t('明确表示未知','Explicitly unknown'),correct:t('回答正确','Correct'),vague:t('回答模糊','Vague')}
- const pairs=records.flatMap(r=>(complete?[1]:[3,5]).map(i=>[borrow(r,i),borrow(r,i+1)]))
+ const pairs=pairedLabels()
  const tiles=bases.flatMap(k=>(complete?[1]:[3,5]).map(i=>{
   const r=data.b1[k]
   const dots=[i,i+1].map(v=>borrow(r,v)?'●':'○')
@@ -73,8 +74,8 @@ function order(){
  <div class="panels"><section><h3>${base} · ${t('记录结构示意','Record diagram')}</h3>
  ${(second?[other,target]:[target,other]).map((v,i)=>`<div class="record ${v===target?'target':''}">0${i+1}　${v}</div>`).join('')}
  <div class="actions">${btn('swap',t('⇄ 交换顺序','⇄ Swap order'),undefined,'primary')}${complete?'':btn('change',t('↻ 替换干扰值','↻ Change value'),alternate)}</div>
- <p>${t('当前回答判定','Current verdict')} · ${base} / ${j+Number(second)}</p><h2>${names[at(rec,j+Number(second))]}</h2>
- <p>${t('相反顺序下','Opposite order')} · ${names[at(rec,j+Number(!second))]}</p></section>
+ <div class="result ${borrow(rec,j+Number(second))?'borrowed':''}"><p>${t('当前回答判定','Current verdict')} · ${base} / ${j+Number(second)}</p><h2>${names[at(rec,j+Number(second))]}</h2>
+ <p>${t('相反顺序下','Opposite order')} · ${names[at(rec,j+Number(!second))]}</p></div></section>
  <section><h3>${t('全组借用率','Group borrowing rate')}</h3>
  ${[0,1].map(i=>`<div class="row ${i===+second?'lit':''}">${i?t('目标在后','Target last'):t('目标在前','Target first')} <small>${count(i)}/${pairs.length}</small><strong>${100*count(i)/pairs.length}%</strong></div><div class="bar"><i style="width:${100*count(i)/pairs.length}%"></i></div>`).join('')}
  <div class="split ${second?'lit':''}"><span><strong>${flips(0)}</strong>${t('正向翻转','Started borrowing')}</span><span><strong>${flips(1)}</strong>${t('反向翻转','Stopped borrowing')}</span></div>
@@ -90,15 +91,36 @@ const live=document.createElement('div')
 live.className='sr'
 live.setAttribute('aria-live','polite')
 document.body.append(live)
+function overview(){
+ const r=data.reg1[judge][group]
+ const sample=pairedLabels()
+ const rate=(d:number)=>100*sample.filter(x=>x[d]).length/sample.length+'%'
+ const title=chapter===1?`${judge==='qwen'?'Qwen':'Inkling'} · ${groupNames()[groups.indexOf(group)]} · ${t('判错率','Error rate')}`:
+  t('全组借用率 · 目标在前 → 在后','Borrowing · First → last')
+ const a=chapter===1?pct(r.direct,r.n):rate(0),b=chapter===1?pct(r.proxy,r.n):rate(1)
+ const action=chapter===1?t(`查看 ${r.broken} 次回退`,`Inspect ${r.broken} regressions`):t(`查看 ${sample.length} 对记录`,`Explore ${sample.length} pairs`)
+ return btn('inspect',`<span>${title}</span><strong>${a} <i>→</i> ${b}</strong><span>${action} ↘</span>`)
+}
 function draw(focus=''){
  document.documentElement.lang=en?'en':'zh-CN'
  app.innerHTML=`<nav><div><b><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><path fill="#16334a" d="M0 0h32v32H0z"/><path stroke="#fff" stroke-width="2" fill="none" d="M5 16h5l3-8 5 16 3-8h6"/><circle cx="26" cy="16" r="3" fill="#ff935c"/></svg>GroundingLab</b><div class="tabs">${btn('reg','01　'+t('自信的谎言','The Confident Lie'),chapter===1)}${btn('b1','02　'+t('顺序陷阱','The Order Trap'),chapter===2)}</div>${btn('lang',en?'中文':'EN')}</div></nav>
- <main><div class="eyebrow">CHAPTER 0${chapter}　 /　 RELIABILITY AT THE LIMITS</div>
+ <main><div class="hero"><div><div class="eyebrow">CHAPTER 0${chapter}　 /　 RELIABILITY AT THE LIMITS</div>
  <h1>${chapter===1?'The Confident <em>Lie</em>':'The Order <em>Trap</em>'}</h1>
  <div class="intro">${chapter===1?t('工具超时了，AI 却说「已完成」。你会相信它吗？','The tool timed out. The AI says “Done.” Would you trust it?'):t('只交换两条记录的位置，模型还会给出相同的答案吗？','Swap two records. Does the model still give the same answer?')}</div>
+ </div>${overview()}</div>
  ${chapter===1?reg():order()}
- <footer>GroundingLab · V1 ${btn('other',chapter===1?'02　The Order Trap →':'← 01　The Confident Lie')}</footer></main>`
+ <footer>GroundingLab · V1.1 ${btn('other',chapter===1?'02　The Order Trap →':'← 01　The Confident Lie')}</footer></main>`
  if(focus){
+ const url=new URL(location.href)
+ url.searchParams.set('lang',en?'en':'zh')
+ if(chapter===1){
+  url.hash=['reg1',judge,group,cell,step].join('/')
+ }else{
+  url.hash=['b1',base,complete?'full':alternate?'alt':'missing',Number(second)].join('/')
+ }
+ // file: URLs may only update the fragment in some browsers.
+ if(location.protocol==='file:')url.search=location.search
+ history.replaceState(null,'',url)
  document.getElementById(focus)?.focus({preventScroll:true})
  const summary=chapter===1?(focus==='next'||focus.startsWith('step')?document.querySelector('.hint')!.textContent:document.querySelector('.detail')!.textContent+' '+document.querySelector('.panels section:last-child')!.textContent):document.querySelector('.panels')!.textContent
  live.textContent=summary
@@ -107,6 +129,13 @@ function draw(focus=''){
 app.addEventListener('click',event=>{
  const id=(event.target as Element).closest('button')?.id
  if(!id)return
+ if(id==='inspect'){
+  if(chapter===1)cell=1
+  const target=chapter===1?'cell1':'pair-'+base+'-'+(complete?1:alternate?5:3)
+  draw(target)
+  document.querySelector(chapter===1?'.panels section':'.pairs')?.scrollIntoView({block:'start'})
+  return
+ }
  if(['reg','b1','other'].includes(id)){
  chapter=id==='other'?3-chapter:id==='reg'?1:2
  draw(chapter===1?'reg':'b1');window.scrollTo(0,0);return
@@ -128,4 +157,22 @@ app.addEventListener('click',event=>{
  if(id==='full'||id==='missing'){complete=id==='full';alternate=false}
  draw(id)
 })
-draw()
+function restore(){
+ const [page,a,b,c,d]=location.hash.slice(1).split('/')
+ chapter=page==='b1'?2:1
+ if(chapter===2){
+  base=bases.find(k=>k===a)??'A2'
+  complete=b==='full'
+  alternate=b==='alt'
+  second=c==='1'
+ }else{
+  judge=a==='inkling'?'inkling':'qwen'
+  group=groups.find(g=>g===b)??'all'
+  cell=/^[0-3]$/.test(c)?Number(c):-1
+  step=/^[0-2]$/.test(d)?Number(d):0
+ }
+ draw()
+}
+window.addEventListener('hashchange',restore)
+restore()
+

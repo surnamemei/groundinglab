@@ -1,8 +1,14 @@
-# GroundingLab
+# GroundingLab V1.1
 
 [Try in English](https://surnamemei.github.io/groundinglab/?lang=en) · [中文实验室](https://surnamemei.github.io/groundinglab/) · [Offline HTML](https://surnamemei.github.io/groundinglab/GroundingLab.html) · [CI](https://github.com/surnamemei/groundinglab/actions)
 
 **When should you trust an AI answer?** Two interactive experiments in the *Reliability at the Limits* series, alongside [Signal Detective](https://surnamemei.github.io/signal-detective/).
+
+## Share an experiment
+
+Use the dark summary button to jump to the regression breakdown or the paired examples. Each segment represents one regression. Stripes flag unparsed proxy verdicts. Segment order is illustrative.
+
+On the hosted site the address updates with your selection. Try the [primary breakdown](https://surnamemei.github.io/groundinglab/?lang=en#reg1/qwen/all/1/0) or [B4 with a changed distractor and target last](https://surnamemei.github.io/groundinglab/?lang=en#b1/B4/alt/1). The data snapshot remains V1.
 
 ## Try it in 30 seconds
 
